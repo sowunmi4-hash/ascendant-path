@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Shared Scene | The Ascendant Path</title>
+  <link rel="stylesheet" href="/css/style.css" />
+  <link rel="stylesheet" href="/app.css" />
+</head>
+<body>
+  <div class="cloud-layer"></div><div class="rune-layer"></div><div class="lightning-flash"></div>
+  <main class="rp">
+    <header>
+      <h1 id="title">The Ascendant Path</h1>
+      <p id="lead" role="status">Opening the gate…</p>
+    </header>
+
+    <section id="home" hidden>
+      <form id="enter">
+        <label for="name">Cultivator's name</label>
+        <input id="name" maxlength="30" autocomplete="off" required />
+        <fieldset>
+          <legend>Path</legend>
+          <label><input type="radio" name="path" value="body" checked /> <span><b>Body Tempering</b> Strong in vitality</span></label>
+          <label><input type="radio" name="path" value="sword" /> <span><b>Sword Heart</b> Strong in will</span></label>
+          <label><input type="radio" name="path" value="spirit" /> <span><b>Spirit Melody</b> Strong in resonance</span></label>
+          <label><input type="radio" name="path" value="scholar" /> <span><b>Dao Scholar</b> Strong in insight</span></label>
+        </fieldset>
+        <button class="primary" id="enter-button">Enter the valley</button>
+      </form>
+      <div id="past" hidden><h2>Your scenes</h2><ul id="scenes"></ul></div>
+    </section>
+
+    <section id="scene" hidden>
+      <div id="players"></div>
+      <div id="host-tools" hidden>
+        <button class="secondary" id="invite"></button>
+        <button class="secondary" id="end">End scene</button>
+        <input id="link" readonly hidden aria-label="Link for your friend" />
+      </div>
+      <div id="story" aria-live="polite"></div>
+      <p id="narrator" role="status"></p>
+      <form id="act">
+        <label for="text">What do you do?</label>
+        <textarea id="text" maxlength="500" rows="3" required></textarea>
+        <div class="row">
+          <label for="stat">Dice</label>
+          <select id="stat">
+            <option value="">No roll, just act or speak</option>
+            <option value="vitality">Test vitality</option>
+            <option value="will">Test will</option>
+            <option value="resonance">Test resonance</option>
+            <option value="insight">Test insight</option>
+            <option value="breakthrough" disabled>Attempt a breakthrough</option>
+          </select>
+          <button class="primary" id="send">Act</button>
+        </div>
+      </form>
+    </section>
+    <p id="error" role="alert"></p>
+  </main>
+  <script type="module" src="/app.js"></script>
+</body>
+</html>
