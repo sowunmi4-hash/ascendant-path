@@ -8,7 +8,7 @@ import { fileURLToPath, pathToFileURL } from "node:url";
 import path from "node:path";
 import { openStore } from "./store.mjs";
 import { startNarrator } from "./narrator.mjs";
-import { PATHS, REALMS, STATS, HEAVEN_POWER, INSIGHTS_NEEDED, newCultivator, testStat, breakThrough, canBreakThrough, describe } from "./rules.mjs";
+import { PATHS, REALMS, STATS, INSIGHTS_NEEDED, newCultivator, testStat, breakThrough, canBreakThrough, describe } from "./rules.mjs";
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const OPENING = `Mist pours from the mouth of the Forbidden Valley, cold enough to silver the grass. Two stone lions guard the path, their faces worn smooth by ten thousand years of rain.
@@ -19,7 +19,10 @@ const FILES = {
   "/": ["public/index.html", "text/html; charset=utf-8"],
   "/app.js": ["public/app.js", "text/javascript; charset=utf-8"],
   "/app.css": ["public/app.css", "text/css; charset=utf-8"],
-  "/css/style.css": ["../pages/css/style.css", "text/css; charset=utf-8"]
+  "/css/style.css": ["../pages/css/style.css", "text/css; charset=utf-8"],
+  ...Object.fromEntries(["cinzel-latin-400-normal", "cinzel-latin-500-normal", "cormorant-garamond-latin-400-normal",
+    "cormorant-garamond-latin-400-italic", "cormorant-garamond-latin-600-normal"]
+    .map((f) => [`/fonts/${f}.woff2`, [`public/fonts/${f}.woff2`, "font/woff2"]]))
 };
 const HEADERS = {
   "Cache-Control": "no-store",
@@ -107,12 +110,12 @@ export function createApp({ store, hostKey, narrator, publicUrl }) {
         canBreakThrough: canBreakThrough(player.sheet),
         insightsNeeded: INSIGHTS_NEEDED,
         players: store.players(scene.id).map((p) => ({
-          id: p.id, name: p.name, path: PATHS[p.path].name, realm: REALMS[p.sheet.realm], heaven: HEAVEN_POWER[p.sheet.realm],
+          id: p.id, name: p.name, path: p.path, realm: REALMS[p.sheet.realm], realmLevel: p.sheet.realm,
           insights: p.sheet.insights, stats: Object.fromEntries(STATS.map((s) => [s, p.sheet[s]])),
           here: Date.now() - p.last_seen < 15_000
         })),
         messages: store.messages(scene.id, Number(url.searchParams.get("after")) || 0)
-          .map((m) => ({ id: m.id, kind: m.kind, player: m.player_id, text: m.text, dice: describe(m.dice), outcome: m.dice?.outcome ?? null }))
+          .map((m) => ({ id: m.id, kind: m.kind, player: m.player_id, text: m.text, dice: describe(m.dice), outcome: m.dice?.outcome ?? null, roll: m.dice?.roll ?? null, test: m.dice?.type ?? null }))
       };
     },
     "POST /api/action": (req, url, body) => {
