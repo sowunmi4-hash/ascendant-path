@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Shared scene</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="app.css" />
+</head>
+<body>
+  <div class="cloud-layer"></div><div class="rune-layer"></div>
+  <!-- The same lines as the rune layer. Light runs along them when the Dao speaks. -->
+  <svg id="runes" viewBox="0 0 1600 900" aria-hidden="true">
+    <path pathLength="100" d="M-90 170 C 80 95 230 250 430 190 C 640 130 760 70 960 145 C 1180 230 1320 265 1690 95" />
+    <path pathLength="100" d="M-40 600 C 210 540 330 615 530 560 C 720 508 812 420 965 470 C 1160 535 1305 620 1650 560" />
+    <path pathLength="100" d="M535 945 C 560 790 625 720 715 650 C 798 585 833 490 790 360" />
+    <path pathLength="100" d="M1320 -70 C 1265 105 1240 250 1272 410 C 1298 548 1365 675 1515 760" />
+  </svg>
+
+  <main id="app" data-view="gate">
+    <header>
+      <h1 id="title">The Ascendant Path</h1>
+      <div id="host-tools" hidden>
+        <button id="invite" type="button">Invite a friend</button>
+        <button id="end" type="button">End scene</button>
+      </div>
+    </header>
+
+    <section id="stage" aria-label="Who is here">
+      <svg id="valley" viewBox="0 0 1600 300" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M0 300V170L120 110 210 150 330 40 450 140 560 95 690 180 800 205 920 175 1040 85 1150 150 1270 30 1400 135 1490 100 1600 160V300Z" />
+        <path d="M0 300V220L160 150 300 215 420 130 590 225 800 255 1000 220 1170 125 1310 210 1450 145 1600 215V300Z" />
+        <path d="M0 300V262L220 205 430 262 800 284 1160 260 1390 200 1600 258V300Z" />
+      </svg>
+      <div class="mist"></div><div class="mist far"></div>
+      <svg id="sky" aria-hidden="true"><ellipse id="orbit" /><g id="lights"></g></svg>
+      <div id="orbs"></div>
+      <div id="die" aria-hidden="true" hidden><div class="cube"></div></div>
+      <p id="omen" role="status"></p>
+    </section>
+
+    <section id="home" hidden>
+      <p id="lead"></p>
+      <form id="enter">
+        <fieldset id="paths"><legend>Choose your path</legend></fieldset>
+        <div class="name">
+          <label for="name">Cultivator's name</label>
+          <input id="name" maxlength="30" autocomplete="off" required />
+          <button class="go" id="enter-button">Enter the valley</button>
+        </div>
+      </form>
+      <div id="past" hidden><h2>Return to a scene</h2><div id="scenes"></div></div>
+    </section>
+
+    <section id="scene" hidden>
+      <div id="story" tabindex="0" aria-live="polite" aria-label="The story"></div>
+      <form id="act">
+        <label class="sr" for="text">What do you do?</label>
+        <textarea id="text" maxlength="500" rows="2" required placeholder="What do you do?"></textarea>
+        <button class="go" id="send">Act</button>
+        <fieldset id="stats"><legend class="sr">Roll the die on a stat</legend></fieldset>
+      </form>
+    </section>
+    <p id="error" role="alert"></p>
+  </main>
+
+  <dialog id="ask" aria-labelledby="ask-title">
+    <form method="dialog">
+      <h2 id="ask-title"></h2>
+      <p id="ask-text"></p>
+      <input id="link" readonly aria-label="Link for your friend" />
+      <div><button value="no" id="ask-no">Close</button><button value="yes" id="ask-yes" class="go"></button></div>
+    </form>
+  </dialog>
+  <script type="module" src="app.js"></script>
+</body>
+</html>

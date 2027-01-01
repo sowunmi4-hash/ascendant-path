@@ -1,0 +1,14 @@
+{
+  "port": 8790,
+  "tunnel": true,
+  "publicUrl": "",
+  "aiUrl": "",
+  "aiModel": "",
+  "aiKey": "",
+  "maxReplyTokens": 900,
+  "waitForPartnerSeconds": 10,
+  "gpuMaxPercent": 35,
+  "cpuMaxPercent": 70,
+  "minFreeMemoryGB": 3,
+  "pauseFile": ""
+}
